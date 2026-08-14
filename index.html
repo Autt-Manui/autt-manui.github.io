@@ -23,7 +23,8 @@
       font-family: Georgia, "Times New Roman", serif;
       background:var(--bg);
       color:var(--text);
-      line-height:1.65;
+      line-height:1.55;
+      font-size:16px;
     }
     a{color:var(--accent); text-decoration:none}
     a:hover{text-decoration:underline}
@@ -65,14 +66,14 @@
     .hero{
       max-width:var(--max);
       margin:auto;
-      padding:88px 24px 72px;
+      padding:88px 24px 25px;
       display:grid;
       grid-template-columns:1.35fr .65fr;
       gap:62px;
       align-items:center;
     }
     h1{
-      font-size:clamp(2.55rem,6vw,4.8rem);
+      font-size:clamp(2.4rem,6vw,4rem);
       line-height:1.03;
       margin:0 0 18px;
       letter-spacing:-.035em;
@@ -96,6 +97,7 @@
       flex-wrap:wrap;
       gap:12px;
       font-family:Arial, Helvetica, sans-serif;
+      font-size:.8em;
     }
     .button{
       display:inline-block;
@@ -129,29 +131,33 @@
     section{
       max-width:var(--max);
       margin:auto;
-      padding:72px 24px;
+      padding:18px 24px;
       border-top:1px solid var(--line);
     }
     .section-kicker{
       font-family:Arial, Helvetica, sans-serif;
       text-transform:uppercase;
-      letter-spacing:.13em;
-      font-size:.76rem;
+      letter-spacing:.1em;
+      font-size:0.6em;
       font-weight:800;
       color:var(--accent);
-      margin-bottom:10px;
+      margin-bottom:4px;
     }
     h2{
-      font-size:2.2rem;
+      font-size:1.3rem;
       line-height:1.2;
-      margin:0 0 26px;
+      margin:0 0 14px;
       font-weight:600;
     }
     h3{
-      font-size:1.23rem;
+      font-size:1rem;
       margin:0 0 7px;
     }
-    p{margin:0 0 16px}
+    p{margin:0 0 8px}
+    about{
+      padding:8px 2px 2px;
+    }
+    p{font-size:.8em}
     .two-col{
       display:grid;
       grid-template-columns:1fr 1fr;
@@ -180,21 +186,23 @@
       margin:3px 4px 0 0;
     }
     .publication{
-      padding:18px 0;
+      padding:10px 0;
       border-bottom:1px solid var(--line);
     }
     .publication:last-child{border-bottom:0}
     .pub-title{
-      font-size:1.08rem;
+      font-size:.8rem;
       font-weight:700;
       margin-bottom:3px;
     }
-    .pub-meta{color:var(--muted); font-size:.94rem}
+    .pub-meta{color:var(--muted); font-size:.8rem}
     .pub-links{
-      margin-top:7px;
+      margin-top:5px;
+      margin-bottom:14px;
       font-family:Arial, Helvetica, sans-serif;
-      font-size:.86rem;
+      font-size:.8rem;
     }
+    .pub-authors{font-size:.8rem; margin-bottom:3px}
     .pub-links a{margin-right:13px; font-weight:700}
     .course{
       padding:18px 0;
@@ -212,12 +220,6 @@
       gap:18px;
       padding:13px 0;
       border-bottom:1px solid var(--line);
-    }
-    .news-date{
-      font-family:Arial, Helvetica, sans-serif;
-      color:var(--muted);
-      font-size:.86rem;
-      font-weight:700;
     }
     .contact-grid{
       display:grid;
@@ -239,8 +241,74 @@
       .hero{grid-template-columns:1fr; padding-top:58px}
       .portrait{justify-self:start; width:210px}
       .research-grid,.two-col,.contact-grid{grid-template-columns:1fr}
-      .news-list li{grid-template-columns:1fr; gap:3px}
     }
+    .semester-row{
+      grid-template-columns:1fr;
+      gap:2px;
+    }
+    .teaching-university{
+      margin-bottom:20px;
+    }
+
+    .teaching-university h3{
+      font-size:.8rem;
+      margin:0 0 10px 0;
+    }
+
+    .teaching-role{
+      margin-left:20px;
+      margin-top:5px;
+      margin-bottom:5px;
+      font-family:Arial, Helvetica, sans-serif;
+      font-size:.8rem;
+      font-weight:700;
+      /* color:var(--accent); */
+    }
+
+    .semester-row{
+      display:grid;
+      grid-template-columns:150px 1fr;
+      gap:18px;
+      margin-left:50px;
+      padding:7px 0;
+      /* border-top:1px solid var(--line); */
+    }
+
+    .semester-label{
+      font-family:Arial, Helvetica, sans-serif;
+      font-size:.8rem;
+      /* color:var(--muted); */
+      font-weight:600;
+    }
+
+    .semester-courses{
+      font-size:.8rem;
+      line-height:1.3;
+    }
+
+    .semester-courses div{
+      margin-bottom:2px;
+    }
+
+    .semester-courses div:last-child{
+      margin-bottom:0;
+    }
+    .education-entry{
+  margin-bottom:20px;
+}
+
+.education-entry h3{
+  margin-bottom:8px;
+}
+
+.education-entry p{
+  margin-bottom:5px;
+}
+
+.education-detail{
+  margin-left:35px;
+  margin-bottom:14px;
+}
   </style>
 </head>
 <body>
@@ -251,144 +319,456 @@
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
       <a href="#teaching">Teaching</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
+      <!-- <a href="#cv">CV</a> -->
     </nav>
   </div>
 </header>
 
+
 <main>
   <div id="home" class="hero">
     <div>
-      <div class="role">[Professor / Academic Position] · [University Name]</div>
-      <h1>Auttawich<br>Manui</h1>
-      <p class="lead">
-        I am a [Professor / Assistant Professor / Researcher] in the Department of
-        [Department Name] at [University Name]. My research focuses on
-        <strong>[Research Area 1]</strong>, <strong>[Research Area 2]</strong>,
-        and <strong>[Research Area 3]</strong>.
+      <h1>Auttawich Manui</h1>
+        </p>
+        Postdoctoral Fellow
+      </br>
+        Department of Mathematics, Syracuse University
+    </br>
+        <strong>Office:</strong> 317A Carnegie Library, Syracuse, NY 13244
+  </br>
+        <strong>Email:</strong> amanui@syr.edu
       </p>
       <div class="hero-links">
         <a class="button primary" href="#research">Research</a>
-        <a class="button" href="#publications">Publications</a>
-        <a class="button" href="cv.pdf">Download CV</a>
+        <a class="button" href="#education">Education</a>
+        <a class="button" href="#teaching">Teaching</a>
+        <a class="button" href="cv.pdf">Curriculum Vitae</a>
       </div>
     </div>
-    <div class="portrait">
+    <!-- <div class="portrait">ß
       Add your professional<br>headshot here
-    </div>
+    </div> -->
   </div>
 
   <section id="about">
     <div class="section-kicker">Profile</div>
     <h2>About Me</h2>
-    <div class="two-col">
+    <div >
       <div>
         <p>
-          I am currently [academic position] at [University Name]. My work is broadly
-          concerned with [one-sentence description of your research program].
+          I am currently a Postdoctoral Fellow at Syracuse University. Before joining Syracuse University, I received my Ph.D. in the Department of Mathematical Sciences at Kent State University under the supervision of Artem Zvavitch and Matthieu Fradelizi. 
         </p>
         <p>
-          Before joining [University Name], I [brief academic background, previous
-          appointment, or degree information].
+          My research interests lie in the areas of convex geometry, functional analysis, and probability theory. I am particularly interested in studying geometric inequalities, convex bodies, and their applications in various mathematical contexts.
         </p>
+      <div class="profile-links">
+        <strong>Academic Profiles</strong><p> 
+        <a href="https://orcid.org/0009-0001-0334-8438" target="_blank">ORCID</a>
+        &nbsp; | &nbsp;
+        <a href="https://scholar.google.com/citations?hl=en&user=ahszBcEAAAAJ" target="_blank">Google Scholar</a>
+        &nbsp; | &nbsp;
+        <a href="https://arxiv.org/search/?query=Auttawich+Manui&searchtype=author" target="_blank">arXiv</a>
+        &nbsp; | &nbsp;
+        <a href="https://www.researchgate.net/profile/Auttawich-Manui-2" target="_blank">ResearchGate</a>
+          </p>
       </div>
-      <div class="card">
-        <h3>Research Interests</h3>
-        <span class="tag">[Research Area 1]</span>
-        <span class="tag">[Research Area 2]</span>
-        <span class="tag">[Research Area 3]</span>
-        <span class="tag">[Research Area 4]</span>
-        <span class="tag">[Research Area 5]</span>
-      </div>
-    </div>
+    <!-- </div> -->
   </section>
+
+  <section id="education">
+  <div class="section-kicker">Education</div>
+  <h2>Academic Background</h2>
+
+  <div class="education-entry">
+  <h3>Kent State University, US</h3>
+
+  <p><strong>Ph.D. in Mathematics</strong>, 2026</p>
+
+  <div class="education-detail">
+    <p>
+      Dissertation:
+      <a href="http://rave.ohiolink.edu/etdc/view?acc_num=kent1783386810325419"
+         target="_blank">
+        <em>Geometric and Functional Inequalities in Convex Geometry</em>
+      </a>
+    </p>
+    <p>Advisor: Professor Artem Zvavitch</p>
+    <p>Co-advisor: Professor Matthieu Fradelizi</p>
+  </div>
+</div>
+
+<div class="education-entry">
+  <h3>Chulalongkorn University, Thailand</h3>
+
+  <p><strong>M.Sc. in Mathematics</strong></p>
+
+  <div class="education-detail">
+    <p>
+      Thesis:
+      <em>Critical Exponent for Nonlinear Nonlocal Equations</em>
+    </p>
+    <p>Advisor: Professor Sujin Khomrutai</p>
+    <p>Co-advisor: Professor Nataphan Kitisin</p>
+  </div>
+
+  <p><strong>B.Sc. in Mathematics</strong></p>
+
+  <div class="education-detail">
+    <p>Advisor: Professor Nataphan Kitisin</p>
+  </div>
+</div>
+  </div>
+</section>
 
   <section id="research">
     <div class="section-kicker">Research</div>
-    <h2>Research Areas</h2>
-    <div class="research-grid">
-      <article class="card">
-        <h3>[Research Theme 1]</h3>
-        <p>
-          Describe your first main research direction in 2–4 sentences. Explain the
-          central questions and why they are mathematically or scientifically important.
-        </p>
-      </article>
-      <article class="card">
-        <h3>[Research Theme 2]</h3>
-        <p>
-          Describe your second research direction. You can mention techniques,
-          applications, collaborators, or long-term questions.
-        </p>
-      </article>
-      <article class="card">
-        <h3>[Research Theme 3]</h3>
-        <p>
-          Describe a third direction, emerging project, or interdisciplinary connection.
-        </p>
-      </article>
+      <h2>Publications</h2>
+  <!-- <div class="publication"> -->
+      <div class="pub-title">
+        Volume and Projection Inequalities I: Zonoids and Courtade's Conjecture
+      </div>
+      <div class="pub-authors">
+        Matthieu Fradelizi, Alfredo Hubard, <strong>Auttawich Manui</strong>,
+        Cheikh Saliou Ndiaye, Shouda Wang, Artem Zvavitch
+      </div>
+      <div class="pub-meta">Preprint, 2026</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2608.12681" target="_blank">arXiv</a>
     </div>
-  </section>
-
-  <section id="publications">
-    <div class="section-kicker">Scholarship</div>
-    <h2>Selected Publications</h2>
-
-    <div class="publication">
-      <div class="pub-title">[Paper Title 1]</div>
-      <div><strong>Auttawich Manui</strong>, [Coauthor A], [Coauthor B]</div>
-      <div class="pub-meta">[Journal / Conference / Preprint], 2026</div>
-      <div class="pub-links"><a href="#">PDF</a><a href="#">arXiv</a><a href="#">Journal</a></div>
+  <!-- </div> -->
+  
+  <!-- <div class="publication"> -->
+      <div class="pub-title">
+      Integral inequalities for α-convolutions of α-concave functions
     </div>
-
-    <div class="publication">
-      <div class="pub-title">[Paper Title 2]</div>
-      <div>[Coauthor A], <strong>Auttawich Manui</strong>, [Coauthor B]</div>
-      <div class="pub-meta">[Journal / Conference / Preprint], 2026</div>
-      <div class="pub-links"><a href="#">PDF</a><a href="#">arXiv</a></div>
+    <div class="pub-authors">
+      Mokshay Madiman, <strong>Auttawich Manui</strong>,
+      Bartłomiej Zawalski, Artem Zvavitch
     </div>
-
-    <div class="publication">
-      <div class="pub-title">[Paper Title 3]</div>
-      <div><strong>Auttawich Manui</strong>, [Coauthor A]</div>
-      <div class="pub-meta">[Journal Name], 2025</div>
-      <div class="pub-links"><a href="#">PDF</a><a href="#">Journal</a></div>
+    <div class="pub-meta">Preprint, 2026</div>
+    <div class="pub-links">
+      <a href="https://arxiv.org/abs/2608.10456" target="_blank">arXiv</a>
     </div>
+  <!-- </div> -->
 
-    <p style="margin-top:22px">
-      <a class="button" href="#">View full publication list</a>
-    </p>
-  </section>
+  <!-- <div class="publication"> -->
+    <div class="pub-title">
+      L<sub>p</sub>-Rogers–Shephard type inequalities for
+      L<sub>p</sub>-zonoids and symmetric bodies
+    </div>
+    <div class="pub-authors">
+      Matthieu Fradelizi, <strong>Auttawich Manui</strong>,
+      Mark Meyer, Cheikh Saliou Ndiaye
+    </div>
+    <div class="pub-meta">Preprint, 2026</div>
+    <div class="pub-links">
+      <a href="https://arxiv.org/abs/2607.03582" target="_blank">arXiv</a>
+    </div>
+  <!-- </div> -->
 
-  <section id="teaching">
-    <div class="section-kicker">Teaching</div>
-    <h2>Courses</h2>
-    <div class="two-col">
-      <div class="card">
-        <h3>Current</h3>
-        <div class="course">
-          <strong>[COURSE 101] — [Course Name]</strong><br>
-          <span class="pub-meta">[Fall / Spring 2026]</span>
-        </div>
-        <div class="course">
-          <strong>[COURSE 201] — [Course Name]</strong><br>
-          <span class="pub-meta">[Fall / Spring 2026]</span>
+  <!-- <div class="publication"> -->
+    <div class="pub-title">
+      Equality cases for the L<sub>p</sub>-Rogers–Shephard inequality
+      in the plane and for locally anti-blocking bodies in R<sup>n</sup>
+    </div>
+    <div class="pub-authors">
+      Matthieu Fradelizi, <strong>Auttawich Manui</strong>,
+      Mark Meyer, Cheikh Saliou Ndiaye
+    </div>
+    <div class="pub-meta">Preprint, 2026</div>
+    <div class="pub-links">
+      <a href="https://arxiv.org/abs/2606.07887" target="_blank">arXiv</a>
+    </div>
+  <!-- </div> -->
+
+  <!-- <div class="publication"> -->
+    <div class="pub-title">
+      On The Fourier Mean Bodies of a Convex Body
+    </div>
+    <div class="pub-authors">
+      Dylan Langharst, <strong>Auttawich Manui</strong>, Artem Zvavitch
+    </div>
+    <div class="pub-meta">Preprint, 2026</div>
+    <div class="pub-links">
+      <a href="https://arxiv.org/abs/2601.20117" target="_blank">arXiv</a>
+    </div>
+  <!-- </div> -->
+
+  <!-- <div class="publication"> -->
+    <div class="pub-title">
+      On the volume of sums of anti-blocking convex bodies
+    </div>
+    <div class="pub-authors">
+      <strong>Auttawich Manui</strong>, Cheikh Saliou Ndiaye,
+      Artem Zvavitch
+    </div>
+    <div class="pub-meta">
+      Communications in Contemporary Mathematics, 2025
+    </div>
+    <div class="pub-links">
+      <a href="https://www.worldscientific.com/doi/10.1142/S0219199725500956" target="_blank">Journal</a>
+      <a href="https://arxiv.org/abs/2409.14214" target="_blank">arXiv</a>
+    </div>
+  <!-- </div> -->
+
+  <div class="publication">
+  <div class="pub-title">
+    Non-blowup at critical exponent for a semilinear nonlocal diffusion equation
+  </div>
+
+  <div class="pub-authors">
+    Sujin Khomrutai, <strong>Auttawich Manui</strong>, Armin Schikorra
+  </div>
+
+  <div class="pub-meta">
+    Applied Mathematics Letters, 116 (2021), 107063
+  </div>
+
+  <div class="pub-links">
+    <a href="https://www.sciencedirect.com/science/article/pii/S0893965921000288"
+       target="_blank">Journal</a>
+  </div>
+</div>
+ <p>
+<div class="publication">
+<h2>Conferences and Seminars</h2>
+<div class="section-kicker">Conference Presentations</div>
+  <h2>Talks and Posters</h2>
+
+  <div class="teaching-university">
+    <h3>Talks</h3>
+
+    <div class="semester-row">
+      <div class="semester-label">May 26, 2026</div>
+      <div class="semester-courses">
+        <div>
+          <strong>On the Isotropicity of Fourier Mean Bodies</strong><br>
+          Séminaire informel analyse, LAMA, Gustave Eiffel University, France
         </div>
       </div>
+    </div>
 
-      <div class="card">
-        <h3>Previous</h3>
-        <div class="course">[Course Name], [University], [Semester Year]</div>
-        <div class="course">[Course Name], [University], [Semester Year]</div>
-        <div class="course">[Course Name], [University], [Semester Year]</div>
+    <div class="semester-row">
+      <div class="semester-label">Apr. 26–May 1, 2026</div>
+      <div class="semester-courses">
+        <div>
+          <strong>The L<sub>p</sub> Rogers–Shephard Inequality for Certain Classes of Convex Bodies</strong><br>
+          Applications of Harmonic Analysis to Convex Geometry, Banff International Research Station
+        </div>
       </div>
     </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Oct. 21, 2025</div>
+      <div class="semester-courses">
+        <div>
+          <strong>Integral Inequalities for Convolutions of &alpha;-Concave Functions</strong><br>
+          Analysis Seminar, University of Missouri, Columbia, MO, USA
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Oct. 18–19, 2025</div>
+      <div class="semester-courses">
+        <div>
+          <strong>Fourier Analysis of Radial Mean Bodies</strong><br>
+          AMS Fall Eastern Sectional Meeting, Saint Louis, MO, USA
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">July 21–25, 2025</div>
+      <div class="semester-courses">
+        <div>
+          <strong>Inequalities for Anti-Blocking Bodies and Functions</strong><br>
+          Mathematical Congress of the Americas 2025 (MCA 2025), University of Miami, FL, USA
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">June 23–27, 2025</div>
+      <div class="semester-courses">
+        <div>
+          <strong>Integral Inequalities for Convolutions of Log-Concave Functions</strong><br>
+          Inequalities and Log-Concavity, Department of Mathematics, Informatics, and Mechanics,
+          University of Warsaw, Warsaw, Poland
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Mar. 31, 2025</div>
+      <div class="semester-courses">
+        <div>
+          <strong>On the Volume of Minkowski Sums of Anti-Blocking Bodies</strong><br>
+          PDE Seminar, University of Pittsburgh, Pittsburgh, PA, USA
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Oct. 19–20, 2024</div>
+      <div class="semester-courses">
+        <div>
+          <strong>On the Volume of Minkowski Sums of Anti-Blocking Bodies</strong><br>
+          AMS Fall Eastern Sectional Meeting, University at Albany, Albany, NY, USA
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Oct. 30–Nov. 3, 2023</div>
+      <div class="semester-courses">
+        <div>
+          <strong>An Isoperimetric Inequality on the Discrete Cube</strong><br>
+          <strong>An Elementary Proof of the Isoperimetric Inequality in Gauss Space</strong><br>
+          Heat Flow, Two-Point Inequalities, and Beyond — Summer schools (online talks)
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">June 27–28, 2019</div>
+      <div class="semester-courses">
+        <div>
+          <strong>Local Existence, Uniqueness, and Comparison Principle of Nonlinear Nonlocal Equations</strong><br>
+          Annual Pure and Applied Mathematics Conference 2019, Chulalongkorn University, Thailand
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="teaching-university">
+    <h3>Posters</h3>
+
+    <div class="semester-row">
+      <div class="semester-label">Nov. 14–16, 2025</div>
+      <div class="semester-courses">
+        <div>
+          <strong>Integral Inequalities for a Family of Convolutions of Monotone Functions on the Positive Orthant</strong><br>
+          Workshop on Harmonic Analysis and Partial Differential Equations,
+          Department of Mathematics, University of Pittsburgh, PA, USA
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Apr. 25–28, 2025</div>
+      <div class="semester-courses">
+        <div>
+          <strong>Integral Inequalities for a Family of Convolutions of Monotone Functions on the Positive Orthant</strong><br>
+          Informal Analysis Seminar, Department of Mathematics,
+          Massachusetts Institute of Technology, MA, USA
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Dec. 9–13, 2024</div>
+      <div class="semester-courses">
+        <div>
+          <strong>Volume Inequalities for L<sub>p</sub>-Sums of Anti-Blocking Bodies</strong><br>
+          Harmonic Analysis and Convexity, Institute for Computational and Experimental Research
+          in Mathematics (ICERM), Brown University, RI, USA
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Oct. 27–29, 2023</div>
+      <div class="semester-courses">
+        <div>
+          <strong>Non-Blowup at Critical Exponent for a Semilinear Nonlocal Diffusion Equation</strong><br>
+          Analysis and PDEs on Fractals: A Conference in Memory of Professor Ka-Sing Lau,
+          University of Pittsburgh, PA, USA
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
   </section>
 
-  <section id="news">
+<section id="teaching">
+  <div class="section-kicker">Teaching</div>
+  <h2>Courses</h2>
+
+  <div class="teaching-university">
+    <h3>Syracuse University</h3>
+
+    <div class="teaching-role">Instructor</div>
+
+    <div class="semester-row">
+      <div class="semester-label">Fall 2026</div>
+      <div class="semester-courses">
+        <div>MAT 285 Life Sciences Calculus I (2 sections)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="teaching-university">
+    <h3>Kent State University</h3>
+
+    <div class="teaching-role">Instructor</div>
+
+    <div class="semester-row">
+      <div class="semester-label">Spring 2025</div>
+      <div class="semester-courses">
+        <div>MATH 20095 Algebraic Thinking</div>
+        <div>MATH 11022 Trigonometry</div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Fall 2024</div>
+      <div class="semester-courses">
+        <div>MATH 12013 Brief Calculus II</div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Spring 2024</div>
+      <div class="semester-courses">
+        <div>MATH 10675 Algebra for Calculus Plus</div>
+      </div>
+    </div>
+
+    <div class="semester-row">
+      <div class="semester-label">Fall 2023</div>
+      <div class="semester-courses">
+        <div>MATH 10775 Algebra for Calculus Plus</div>
+      </div>
+    </div>
+
+    <div class="teaching-role">Teaching Assistant</div>
+
+    <div class="semester-row">
+      <div class="semester-label">Fall 2023</div>
+      <div class="semester-courses">
+        <div>MATH 00020–00022 Pre-Algebra</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="teaching-university">
+    <h3>Chulalongkorn University</h3>
+
+    <div class="teaching-role">Teaching Assistant</div>
+
+    <div class="semester-row">
+      <div class="semester-label">Aug.–Dec. 2018</div>
+      <div class="semester-courses">
+        <div>2301107 Multivariable Calculus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- <section id="news">
     <div class="section-kicker">Updates</div>
     <h2>Recent News</h2>
     <ul class="news-list">
@@ -396,9 +776,9 @@
       <li><span class="news-date">[Month 2026]</span><span>[Research or teaching update.]</span></li>
       <li><span class="news-date">[Month 2026]</span><span>[Conference / seminar / professional announcement.]</span></li>
     </ul>
-  </section>
+  </section> -->
 
-  <section id="cv">
+  <!-- <section id="cv">
     <div class="section-kicker">Curriculum Vitae</div>
     <h2>CV</h2>
     <div class="two-col">
@@ -415,33 +795,9 @@
         <p><a class="button primary" href="cv.pdf">Download full CV (PDF)</a></p>
       </div>
     </div>
-  </section>
+  </section> -->
 
-  <section id="contact">
-    <div class="section-kicker">Contact</div>
-    <h2>Get in Touch</h2>
-    <div class="contact-grid">
-      <div>
-        <p><strong>Auttawich Manui</strong><br>
-        [Academic Position]<br>
-        Department of [Department Name]<br>
-        [University Name]</p>
-
-        <p>
-          <strong>Email:</strong> [university email]<br>
-          <strong>Office:</strong> [building and room]
-        </p>
-      </div>
-      <div class="card sans">
-        <strong>Academic Profiles</strong><br><br>
-        <a href="#">Google Scholar</a><br>
-        <a href="#">ORCID</a><br>
-        <a href="#">arXiv</a><br>
-        <a href="#">GitHub</a><br>
-        <a href="#">University Profile</a>
-      </div>
-    </div>
-  </section>
+  
 </main>
 
 <footer>
